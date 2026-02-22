@@ -1,0 +1,30 @@
+--- ./spicelib-original/spkbsr.f	2022-01-01 20:50:46
++++ ./src/spicelib/spkbsr.f	2026-02-21 17:47:22
+@@ -8,6 +8,8 @@
+      .                    IDENT,
+      .                    FOUND   )
+ 
++      use spice_programmatic_interface, only: zzspkfc
++
+ C$ Abstract
+ C
+ C     Load and unload files for use by the readers. Buffer segments
+@@ -2053,6 +2055,18 @@
+       END IF
+ 
+       CALL CHKIN ( 'SPKSFS' )
++
++C
++C     PRIORITY CHECK: See if this body is registered for programmatic
++C     ephemeris via callback. If so, create a virtual descriptor and
++C     return immediately without searching files.
++C
++      CALL ZZSPKFC ( BODY, ET, HANDLE, DESCR, IDENT, FOUND )
++
++      IF ( FOUND ) THEN
++         CALL CHKOUT ( 'SPKSFS' )
++         RETURN
++      END IF
+ 
+ C
+ C     Buffering segments involves maintaining three tables:  the

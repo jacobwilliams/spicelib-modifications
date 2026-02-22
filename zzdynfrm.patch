@@ -1,0 +1,29 @@
+--- ./spicelib-original/zzdynfrm.f	2022-01-01 20:50:47
++++ ./src/spicelib/zzdynfrm.f	2026-02-21 17:47:23
+@@ -1,6 +1,9 @@
+ C$Procedure ZZDYNFRM ( Dynamic state transformation evaluation )
+ 
+       SUBROUTINE ZZDYNFRM ( INFRAM, CENTER, ET, XFORM, BASFRM )
++
++      use spice_programmatic_interface, only: dynamic_frame
++
+       IMPLICIT NONE
+ 
+ C$ Abstract
+@@ -537,6 +540,16 @@
+ 
+       CALL CHKIN ( RNAME )
+ 
++C
++C     Check for programmatically registered dynamic frames first.
++C     If found, return immediately without checking kernel pool.
++C
++      call dynamic_frame ( infram, et, xform, basfrm, fnd )
++      if ( fnd ) then
++         call chkout ( rname )
++         return
++      end if
++
+ 
+       IF ( FIRST ) THEN
+ C

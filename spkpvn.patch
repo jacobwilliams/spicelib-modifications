@@ -1,0 +1,23 @@
+--- ./spicelib-original/spkpvn.f	2022-01-01 20:50:46
++++ ./src/spicelib/spkpvn.f	2026-02-21 17:47:22
+@@ -2,6 +2,8 @@
+ 
+       SUBROUTINE SPKPVN ( HANDLE, DESCR, ET, REF, STATE, CENTER )
+ 
++      use spice_programmatic_interface, only: SPKR100, SPKE100
++
+ C$ Abstract
+ C
+ C     Return, for a specified SPK segment and time, the state (position
+@@ -421,6 +423,11 @@
+          CALL SPKR21 ( HANDLE, DESCR, ET, RECORD         )
+          CALL SPKE21 (                ET, RECORD, STATE  )
+ 
++      ELSE IF ( TYPE .EQ. 100) THEN
++C        Programmatic ephemeris type - this is an extension to SPICE
++         CALL SPKR100 ( HANDLE, DESCR, ET, RECORD         )
++         CALL SPKE100 (                ET, RECORD, STATE  )
++
+       ELSE
+          CALL SETMSG ( 'SPK type # is not supported in your '
+      .   //            'version of the SPICE library.  You will '
