@@ -16,11 +16,6 @@ To run the test application:
 fpm run --profile release --compiler gfortran
 ```
 
-
-```
-fpm run --flag "-m64 -std=legacy -Wno-character-truncation"
-```
-
 ### Modifications to SPICELIB
 
 This modification allows you to register SPICE body IDs for programmatic
